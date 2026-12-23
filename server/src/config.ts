@@ -33,7 +33,7 @@ export const config = {
   },
   simulator: {
     enabled: process.env.SIMULATOR_ENABLED !== 'false',
-    intervalMs: Math.max(500, Number(process.env.SIMULATOR_INTERVAL_MS) || 2500),
+    intervalMs: Math.max(500, Number(process.env.SIMULATOR_INTERVAL_MS) || 2800),
     inningsBreakMs: Math.max(1000, Number(process.env.SIMULATOR_INNINGS_BREAK_MS) || 8000),
     matchBreakMs: Math.max(1000, Number(process.env.SIMULATOR_MATCH_BREAK_MS) || 12000),
   },

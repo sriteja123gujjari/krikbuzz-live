@@ -1,6 +1,8 @@
 node_modules/
 server/dist/
 client/dist/
+client/.next/
+client/out/
 data/
 *.db
 *.db-journal
