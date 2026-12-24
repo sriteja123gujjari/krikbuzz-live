@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230">
+  <!-- Shoulders & Sleeves: Australia Gold & Deep Green -->
+  <path d="M0 230 L28 112 C42 66, 98 38, 195 16 L220 4 C252 62, 278 96, 300 96 C322 96, 348 62, 380 4 L405 16 C502 38, 558 66, 572 112 L600 230 Z" fill="#FACC15"/>
+  <!-- Deep green side panels -->
+  <path d="M98 62 L185 30 C168 100, 140 160, 128 230 L70 230 C76 168, 86 112, 98 62 Z" fill="#14532D" opacity="0.92"/>
+  <path d="M502 62 L415 30 C432 100, 460 160, 472 230 L530 230 C524 168, 514 112, 502 62 Z" fill="#14532D" opacity="0.92"/>
+  <!-- Subtle horizontal athletic pattern -->
+  <path d="M126 230 L170 50 L430 50 L474 230 Z" fill="#EAB308"/>
+  <g fill="#14532D" opacity="0.16">
+    <rect x="140" y="90" width="320" height="8"/>
+    <rect x="132" y="114" width="336" height="8"/>
+    <rect x="124" y="138" width="352" height="8"/>
+    <rect x="116" y="162" width="368" height="8"/>
+    <rect x="108" y="186" width="384" height="8"/>
+    <rect x="100" y="210" width="400" height="8"/>
+  </g>
+  <!-- Shoulder stripes -->
+  <path d="M36 106 C65 72, 120 44, 200 22" stroke="#14532D" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M46 124 C78 88, 132 58, 208 36" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M564 106 C535 72, 480 44, 400 22" stroke="#14532D" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M554 124 C522 88, 468 58, 392 36" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Sleeve cuffs -->
+  <rect x="0" y="210" width="76" height="20" fill="#14532D"/>
+  <rect x="524" y="210" width="76" height="20" fill="#14532D"/>
+  <!-- V-neck collar -->
+  <path d="M214 6 C244 68, 274 106, 300 106 C326 106, 356 68, 386 6" stroke="#14532D" stroke-width="24" fill="none" stroke-linejoin="round"/>
+  <path d="M218 6 C246 64, 276 99, 300 99 C324 99, 354 64, 382 6" stroke="#FACC15" stroke-width="7" fill="none" stroke-linejoin="round"/>
+  <!-- T20 badge left -->
+  <text x="195" y="185" font-family="system-ui, sans-serif" font-weight="900" font-size="38" fill="#14532D" letter-spacing="-2">T20</text>
+  <!-- Australia emblem right -->
+  <g transform="translate(425,172)">
+    <circle r="24" fill="#012169" stroke="#FFFFFF" stroke-width="3"/>
+    <clipPath id="aus-circ"><circle r="21"/></clipPath>
+    <g clip-path="url(#aus-circ)">
+      <path d="M-21,-21 L0,0 M0,-21 L-21,0" stroke="#fff" stroke-width="4"/>
+      <path d="M-21,-21 L0,0 M0,-21 L-21,0" stroke="#C8102E" stroke-width="1.5"/>
+      <path d="M-10.5,-21 V0 M-21,-10.5 H0" stroke="#fff" stroke-width="6"/>
+      <path d="M-10.5,-21 V0 M-21,-10.5 H0" stroke="#C8102E" stroke-width="3.5"/>
+      <circle cx="-10" cy="10" r="3" fill="#fff"/>
+      <circle cx="10" cy="-8" r="2.2" fill="#fff"/>
+      <circle cx="14" cy="2" r="2" fill="#fff"/>
+      <circle cx="6" cy="4" r="2" fill="#fff"/>
+      <circle cx="10" cy="12" r="2.2" fill="#fff"/>
+    </g>
+  </g>
+</svg>

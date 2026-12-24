@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230">
+  <!-- Shoulders & Sleeves: England Crimson & Deep Navy -->
+  <path d="M0 230 L28 112 C42 66, 98 38, 195 16 L220 4 C252 62, 278 96, 300 96 C322 96, 348 62, 380 4 L405 16 C502 38, 558 66, 572 112 L600 230 Z" fill="#C8102E"/>
+  <!-- Deep navy sleeves/panels -->
+  <path d="M0 230 L28 112 C42 66, 98 38, 165 23 L145 230 Z" fill="#0F2044"/>
+  <path d="M600 230 L572 112 C558 66, 502 38, 435 23 L455 230 Z" fill="#0F2044"/>
+  <!-- Subtle tonal geometric chevrons -->
+  <g stroke="#FFFFFF" stroke-width="2" opacity="0.1" fill="none">
+    <path d="M165 110 L300 155 L435 110"/>
+    <path d="M155 138 L300 183 L445 138"/>
+    <path d="M145 166 L300 211 L455 166"/>
+  </g>
+  <!-- Shoulder stripes -->
+  <path d="M36 106 C65 72, 120 44, 200 22" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M46 124 C78 88, 132 58, 208 36" stroke="#C8102E" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M564 106 C535 72, 480 44, 400 22" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M554 124 C522 88, 468 58, 392 36" stroke="#C8102E" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Cuffs -->
+  <rect x="0" y="210" width="76" height="20" fill="#C8102E"/>
+  <rect x="524" y="210" width="76" height="20" fill="#C8102E"/>
+  <!-- V-neck collar -->
+  <path d="M214 6 C244 68, 274 106, 300 106 C326 106, 356 68, 386 6" stroke="#0F2044" stroke-width="24" fill="none" stroke-linejoin="round"/>
+  <path d="M218 6 C246 64, 276 99, 300 99 C324 99, 354 64, 382 6" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linejoin="round"/>
+  <!-- T20 badge left -->
+  <text x="195" y="185" font-family="system-ui, sans-serif" font-weight="900" font-size="38" fill="#FFFFFF" letter-spacing="-2">T20</text>
+  <!-- England St George emblem right -->
+  <g transform="translate(425,172)">
+    <circle r="24" fill="#FFFFFF" stroke="#0F2044" stroke-width="3"/>
+    <clipPath id="eng-circ"><circle r="21"/></clipPath>
+    <g clip-path="url(#eng-circ)">
+      <rect x="-4" y="-22" width="8" height="44" fill="#C8102E"/>
+      <rect x="-22" y="-4" width="44" height="8" fill="#C8102E"/>
+    </g>
+  </g>
+</svg>

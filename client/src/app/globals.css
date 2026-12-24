@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), "Barlow Condensed", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* WHITE — crisp daylight editorial sports palette */
+:root,
+[data-theme="white"] {
+  --band-bg: #122436;
+  --band-nav: #0E1C2B;
+  --band-border: rgba(255, 255, 255, 0.1);
+  --band-text: #FFFFFF;
+  --band-muted: #A2B3C5;
+  --score-accent: #FFFFFF;
+  --callout-color: #F4D37E;
+
+  --page-bg: #F4F5F7;
+  --card-bg: #FFFFFF;
+  --card-subtle: #F7F8FA;
+  --card-border: #E2E5EA;
+  --line: #ECEFF3;
+  --ink: #121821;
+  --ink-secondary: #485363;
+  --ink-muted: #6C7684;
+  --link: #0F6270;
+  --tab-accent: #0F766E;
+  --prob-a: #0F766E;
+  --prob-b: #E2E8F0;
+  --btn-primary-bg: #122436;
+  --btn-primary-text: #FFFFFF;
+}
+
+/* BLACK — warm smoked-charcoal + copper & steel-teal (distinct, never flat pure black) */
+[data-theme="black"] {
+  --band-bg: #111418;
+  --band-nav: #0C0F13;
+  --band-border: #252B36;
+  --band-text: #F2F0EC;
+  --band-muted: #939AA8;
+  --score-accent: #F0A45E;
+  --callout-color: #F2F0EC;
+
+  --page-bg: #0E1115;
+  --card-bg: #151920;
+  --card-subtle: #1D222B;
+  --card-border: #2A313D;
+  --line: #232934;
+  --ink: #F2F0EC;
+  --ink-secondary: #B7BDC9;
+  --ink-muted: #7F8796;
+  --link: #64C2C4;
+  --tab-accent: #E07A3A;
+  --prob-a: #38A3A5;
+  --prob-b: #2A313D;
+  --btn-primary-bg: #E07A3A;
+  --btn-primary-text: #101318;
+}
+
+html,
+body {
+  background: var(--page-bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.28);
+  border-radius: 9999px;
+}
+
+@keyframes callout-settle {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-callout {
+  animation: callout-settle 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes digit-flip {
+  0% {
+    transform: translateY(6px);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-digit-flip {
+  animation: digit-flip 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes feed-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-feed-enter {
+  animation: feed-enter 0.32s ease-out forwards;
+}
+
+@keyframes bar-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.animate-bar-rise {
+  transform-origin: bottom;
+  animation: bar-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Center callout gentle kinetic pop */
+@keyframes hero-callout-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+    letter-spacing: 0.08em;
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+    letter-spacing: 0.015em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0.02em;
+  }
+}
+.animate-hero-callout {
+  animation: hero-callout-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle active player header slide-in when batter/bowler changes */
+@keyframes player-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-player-slide {
+  animation: player-slide 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Animated active striker indicator bar shimmer */
+@keyframes strike-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+.animate-strike-shimmer {
+  animation: strike-shimmer 2.2s ease-in-out infinite;
+}
+
+/* Gentle breathing ring around active striker/bowler avatar */
+@keyframes avatar-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(15, 118, 110, 0);
+  }
+}
+[data-theme="black"] .animate-avatar-ring {
+  animation-name: avatar-ring-black;
+}
+@keyframes avatar-ring-black {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(224, 122, 58, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(224, 122, 58, 0);
+  }
+}
+.animate-avatar-ring {
+  animation: avatar-ring 1.9s ease-in-out infinite;
+}

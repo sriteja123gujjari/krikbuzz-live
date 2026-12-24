@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <rect width="1200" height="600" fill="#012169"/>
+  <!-- Union Jack canton -->
+  <clipPath id="canton"><rect width="600" height="300"/></clipPath>
+  <g clip-path="url(#canton)">
+    <path d="M0,0 L600,300 M600,0 L0,300" stroke="#fff" stroke-width="60"/>
+    <path d="M0,0 L600,300 M600,0 L0,300" stroke="#C8102E" stroke-width="20"/>
+    <path d="M300,0 V300 M0,150 H600" stroke="#fff" stroke-width="100"/>
+    <path d="M300,0 V300 M0,150 H600" stroke="#C8102E" stroke-width="60"/>
+  </g>
+  <!-- Commonwealth Star -->
+  <polygon fill="#fff" transform="translate(300,450) scale(75)" points="0,-1 0.22,-0.46 0.78,-0.62 0.44,-0.1 0.97,0.22 0.38,0.28 0.43,0.9 0,0.45 -0.43,0.9 -0.38,0.28 -0.97,0.22 -0.44,-0.1 -0.78,-0.62 -0.22,-0.46"/>
+  <!-- Southern Cross -->
+  <polygon fill="#fff" transform="translate(900,100) scale(38)" points="0,-1 0.22,-0.46 0.78,-0.62 0.44,-0.1 0.97,0.22 0.38,0.28 0.43,0.9 0,0.45 -0.43,0.9 -0.38,0.28 -0.97,0.22 -0.44,-0.1 -0.78,-0.62 -0.22,-0.46"/>
+  <polygon fill="#fff" transform="translate(750,240) scale(38)" points="0,-1 0.22,-0.46 0.78,-0.62 0.44,-0.1 0.97,0.22 0.38,0.28 0.43,0.9 0,0.45 -0.43,0.9 -0.38,0.28 -0.97,0.22 -0.44,-0.1 -0.78,-0.62 -0.22,-0.46"/>
+  <polygon fill="#fff" transform="translate(1035,205) scale(38)" points="0,-1 0.22,-0.46 0.78,-0.62 0.44,-0.1 0.97,0.22 0.38,0.28 0.43,0.9 0,0.45 -0.43,0.9 -0.38,0.28 -0.97,0.22 -0.44,-0.1 -0.78,-0.62 -0.22,-0.46"/>
+  <polygon fill="#fff" transform="translate(900,500) scale(38)" points="0,-1 0.22,-0.46 0.78,-0.62 0.44,-0.1 0.97,0.22 0.38,0.28 0.43,0.9 0,0.45 -0.43,0.9 -0.38,0.28 -0.97,0.22 -0.44,-0.1 -0.78,-0.62 -0.22,-0.46"/>
+  <polygon fill="#fff" transform="translate(965,335) scale(20)" points="0,-1 0.31,-0.31 0.95,-0.31 0.45,0.12 0.59,0.81 0,0.42 -0.59,0.81 -0.45,0.12 -0.95,-0.31 -0.31,-0.31"/>
+</svg>
