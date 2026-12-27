@@ -28,8 +28,13 @@ export const metadata: Metadata = {
     'Live ball-by-ball cricket scoreboard, win probability, partnerships, over predictions, fan chat, and grounded Ask-the-Match Q&A.',
   manifest: '/manifest.json',
   icons: {
-    icon: '/icon-192.svg',
-    apple: '/icon-192.svg',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
     title: 'Krikbuzz Live — Live Cricket Match Centre',

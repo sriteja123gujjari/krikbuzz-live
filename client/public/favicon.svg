@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="kb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19324A"/>
+      <stop offset="100%" stop-color="#0B1520"/>
+    </linearGradient>
+    <radialGradient id="kb-ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="55%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0B4F4A"/>
+    </radialGradient>
+    <clipPath id="kb-ball-clip">
+      <circle cx="32" cy="33" r="19"/>
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#kb-bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+  <circle cx="32" cy="33" r="19" fill="url(#kb-ball)"/>
+  <g clip-path="url(#kb-ball-clip)">
+    <path d="M12 17 C24 27, 40 39, 52 49" fill="none" stroke="#F8FAFC" stroke-width="2.6" stroke-dasharray="3.2 2.8" stroke-linecap="round"/>
+    <path d="M10 21 C22 31, 38 43, 50 53" fill="none" stroke="#F8FAFC" stroke-opacity="0.78" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M14 13 C26 23, 42 35, 54 45" fill="none" stroke="#F8FAFC" stroke-opacity="0.78" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <circle cx="49" cy="15" r="7.5" fill="#EF4444" stroke="#0E1C2B" stroke-width="3"/>
+</svg>

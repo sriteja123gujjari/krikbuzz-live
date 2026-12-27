@@ -1,10 +1,16 @@
-const CACHE_NAME = 'krikbuzz-live-v13';
+const CACHE_NAME = 'krikbuzz-live-v14';
 const SCORECARD_CACHE = 'krikbuzz-scorecards-v12';
 
 const APP_SHELL = [
   '/manifest.json',
+  '/favicon.svg',
+  '/favicon.png',
+  '/favicon.ico',
+  '/apple-touch-icon.png',
   '/icon-192.svg',
   '/icon-512.svg',
+  '/icon-192.png',
+  '/icon-512.png',
   '/images/stadium-hero.jpg',
   '/images/flag-ind.jpg',
   '/images/flag-aus.svg',

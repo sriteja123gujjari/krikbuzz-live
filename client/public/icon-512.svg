@@ -1,14 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#059669"/>
+    <linearGradient id="kb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19324A"/>
+      <stop offset="100%" stop-color="#0B1520"/>
     </linearGradient>
+    <radialGradient id="kb-ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="55%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0B4F4A"/>
+    </radialGradient>
+    <clipPath id="kb-ball-clip">
+      <circle cx="256" cy="264" r="152"/>
+    </clipPath>
   </defs>
-  <rect width="512" height="512" rx="112" fill="#0B111E"/>
-  <circle cx="256" cy="256" r="150" fill="url(#bg)"/>
-  <path d="M154 170 C222 230, 290 284, 358 342" stroke="#F8FAFC" stroke-width="12" stroke-dasharray="16 12" fill="none" stroke-linecap="round"/>
-  <path d="M140 190 C208 250, 276 304, 344 362" stroke="#F8FAFC" stroke-width="8" fill="none" opacity="0.7" stroke-linecap="round"/>
-  <path d="M168 150 C236 210, 304 264, 372 322" stroke="#F8FAFC" stroke-width="8" fill="none" opacity="0.7" stroke-linecap="round"/>
-  <circle cx="384" cy="128" r="36" fill="#EF4444" stroke="#0B111E" stroke-width="12"/>
+  <rect width="512" height="512" rx="122" fill="url(#kb-bg)"/>
+  <rect x="10" y="10" width="492" height="492" rx="112" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="10"/>
+  <circle cx="256" cy="264" r="152" fill="url(#kb-ball)"/>
+  <g clip-path="url(#kb-ball-clip)">
+    <path d="M96 136 C192 216, 320 312, 416 392" fill="none" stroke="#F8FAFC" stroke-width="20" stroke-dasharray="25 22" stroke-linecap="round"/>
+    <path d="M80 168 C176 248, 304 344, 400 424" fill="none" stroke="#F8FAFC" stroke-opacity="0.78" stroke-width="12" stroke-linecap="round"/>
+    <path d="M112 104 C208 184, 336 280, 432 360" fill="none" stroke="#F8FAFC" stroke-opacity="0.78" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <circle cx="392" cy="120" r="56" fill="#EF4444" stroke="#0E1C2B" stroke-width="22"/>
 </svg>

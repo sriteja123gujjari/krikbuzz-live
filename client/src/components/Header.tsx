@@ -36,12 +36,19 @@ export function Header({
       }}
     >
       <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6">
-        {/* Clean CREX-style wordmark */}
+        {/* Clean brand mark + wordmark */}
         <button
           type="button"
           onClick={onShowMatches}
-          className="flex shrink-0 items-baseline gap-1.5 text-left select-none"
+          className="flex shrink-0 items-center gap-2 text-left select-none"
         >
+          <img
+            src="/favicon.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="h-6 w-6 rounded-md"
+          />
           <span className="font-display text-[23px] font-bold tracking-[0.04em] text-white leading-none">
             KRIKBUZZ
           </span>
