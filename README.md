@@ -114,7 +114,8 @@ npm test
 - `JWT_SECRET` (set a long random value in production)
 - `DATABASE_URL` (PostgreSQL URL for production; empty uses persistent SQLite at `./data/krikbuzz.db`)
 - `GEMINI_MODEL` (default `gemini-3.5-flash-lite`)
-- `GEMINI_API_KEY` (optional; enables Gemini commentary, Q&A, innings summary, and secondary moderation)
+- `GEMINI_API_KEY` (optional; enables Gemini for open-ended "Ask the match" Q&A, plus optional background tasks)
+- `GEMINI_BACKGROUND` (default `false`; set to `true` to also use Gemini for ball commentary, innings summaries, and secondary chat moderation)
 - `REDIS_URL` (optional; enables G1 Redis pub/sub multi-instance WS fan-out)
 - `ADMIN_EMAIL` / `ADMIN_PASSWORD` (seeded admin account)
 - `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` (optional; generate via `npx web-push generate-vapid-keys`)
@@ -142,6 +143,6 @@ These defaults apply to a new local database. The hosted admin account uses a se
 
 ## AI Usage Log
 
-- Codex helped update the Gemini client, add failure and recovery tests, fix offline reloads, configure deployment and prepare the screenshots. The hosted demo uses grounded answers without a Gemini API key.
+- Codex helped update the Gemini client, add failure and recovery tests, fix offline reloads, configure deployment and prepare the screenshots. The hosted demo enables Gemini for open-ended **Ask Match** questions with `GEMINI_BACKGROUND=false` to preserve free-tier quota, and falls back to grounded deterministic answers if unavailable.
 - Used AI coding assistance (Antigravity) to scaffold the single-origin Next.js 15 + Express + `ws` architecture, draft unit/contract tests, and design the grounded AI guardrails and documentation.
 - Automated tests cover scoring, replay, prediction locking, moderation, numeric verification and Gemini failure handling (`npm test`).
