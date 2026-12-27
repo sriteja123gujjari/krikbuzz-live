@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import type { InningsScorecard, InningsSummary, Match } from '../types.js';
-import { generateWithGemini, isGeminiEnabled } from './gemini.js';
+import { generateWithGemini, isBackgroundGeminiEnabled } from './gemini.js';
 import { verifyAnswerNumbers } from './ask.js';
 
 export function buildGroundedInningsSummary(
@@ -63,7 +63,7 @@ export async function generateInningsSummary(
   innings: InningsScorecard
 ): Promise<InningsSummary> {
   const fallback = buildGroundedInningsSummary(match, innings);
-  if (!isGeminiEnabled()) return fallback;
+  if (!isBackgroundGeminiEnabled()) return fallback;
 
   const facts = {
     battingTeam: innings.battingTeam,

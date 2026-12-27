@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { config } from '../config.js';
-import { generateWithGemini, getGeminiHealth } from '../ai/gemini.js';
+import { generateWithGemini, getGeminiHealth, isBackgroundGeminiEnabled } from '../ai/gemini.js';
 import { answerMatchQuestion, verifyAnswerNumbers } from '../ai/ask.js';
 import { generateGroundedBallCommentary } from '../ai/commentary.js';
 import { checkModerationRules } from '../ai/moderation.js';
@@ -87,6 +87,8 @@ test('ball commentary and innings summary stay grounded in ball data', () => {
 });
 
 test('Gemini health follows actual responses without exposing the key or prompt', async (t) => {
+  const originalBackground = config.gemini.background;
+  t.after(() => { config.gemini.background = originalBackground; });
   const originalKey = config.gemini.apiKey;
   t.after(() => { config.gemini.apiKey = originalKey; });
   const warnings = t.mock.method(console, 'warn', () => {});
@@ -97,6 +99,10 @@ test('Gemini health follows actual responses without exposing the key or prompt'
   assert.equal(request.mock.callCount(), 0);
 
   config.gemini.apiKey = 'test-only-secret';
+  config.gemini.background = true;
+  assert.equal(isBackgroundGeminiEnabled(), true);
+  config.gemini.background = false;
+  assert.equal(isBackgroundGeminiEnabled(), false);
   assert.equal(getGeminiHealth().gemini.lastRequest, 'untried');
   assert.equal(await generateWithGemini('private question'), null);
   assert.equal(getGeminiHealth().ai, 'grounded-fallback');

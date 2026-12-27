@@ -11,6 +11,10 @@ export function isGeminiEnabled(): boolean {
   return config.gemini.apiKey.length > 0;
 }
 
+export function isBackgroundGeminiEnabled(): boolean {
+  return isGeminiEnabled() && config.gemini.background;
+}
+
 type GeminiOutcome = 'untried' | 'ok' | 'http-error' | 'empty' | 'timeout' | 'request-error';
 let lastOutcome: GeminiOutcome = 'untried';
 
@@ -20,6 +24,7 @@ export function getGeminiHealth() {
     ai: enabled && lastOutcome === 'ok' ? 'gemini' : 'grounded-fallback',
     gemini: {
       model: config.gemini.model,
+      background: isBackgroundGeminiEnabled(),
       lastRequest: enabled ? lastOutcome : 'disabled',
     },
   };

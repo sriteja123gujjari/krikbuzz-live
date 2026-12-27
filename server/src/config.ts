@@ -40,7 +40,9 @@ export const config = {
   gemini: {
     apiKey: process.env.GEMINI_API_KEY?.trim() || '',
     model: process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite',
-    timeoutMs: 6000,
+    // Keep the free project quota for user-initiated match questions by default.
+    background: process.env.GEMINI_BACKGROUND === 'true',
+    timeoutMs: 12000,
   },
   redisUrl: process.env.REDIS_URL?.trim() || '',
   vapid: {

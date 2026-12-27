@@ -1,4 +1,4 @@
-import { generateWithGemini, isGeminiEnabled } from './gemini.js';
+import { generateWithGemini, isBackgroundGeminiEnabled } from './gemini.js';
 
 export interface ModerationResult {
   allowed: boolean;
@@ -61,7 +61,7 @@ export async function moderateChatMessage(text: string): Promise<ModerationResul
   }
 
   // Optional Gemini moderation for subtle harassment/toxicity
-  if (isGeminiEnabled()) {
+  if (isBackgroundGeminiEnabled()) {
     const verdict = await generateWithGemini(
       `Classify this live cricket fan chat message.\nMessage: "${text.replace(/"/g, '\\"')}"\n\nReply with ONLY "ALLOW" or "BLOCK: <short reason>". Block abuse, hate speech, harassment, threats, sexual content, or slurs. Allow passionate cricket banter like "What a six!", "Oh no terrible bowling", "Come on India!".`,
       {

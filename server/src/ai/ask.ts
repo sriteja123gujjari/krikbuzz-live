@@ -473,7 +473,6 @@ export async function answerMatchQuestion(
           'You are a strict cricket stats assistant. Answer ONLY using facts and numbers explicitly present in the Match Data JSON. Never calculate or invent missing numbers, speeds, rankings, history, or predictions. If the JSON does not contain the answer, reply with exactly: REFUSE',
         temperature: 0.1,
         maxOutputTokens: 120,
-        timeoutMs: 6000,
       }
     );
 

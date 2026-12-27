@@ -1,5 +1,5 @@
 import type { Ball, MatchScorecard } from '../types.js';
-import { generateWithGemini, isGeminiEnabled } from './gemini.js';
+import { generateWithGemini, isBackgroundGeminiEnabled } from './gemini.js';
 
 export function buildAllowedNumbersForBall(ball: Ball, scorecard: MatchScorecard): Set<string> {
   const inn = scorecard.innings.find((i) => i.innings === ball.innings);
@@ -88,7 +88,7 @@ export async function generateBallCommentary(
   scorecard: MatchScorecard
 ): Promise<string> {
   const fallback = generateGroundedBallCommentary(ball, scorecard);
-  if (!isGeminiEnabled()) return fallback;
+  if (!isBackgroundGeminiEnabled()) return fallback;
 
   const inn = scorecard.innings.find((i) => i.innings === ball.innings);
   const factPayload = {
