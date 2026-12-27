@@ -10,12 +10,6 @@ interface PlayerJerseyProps {
 
 const HEAD_IMAGES: Record<string, string> = {
   'Axar Patel': '/images/head-axar.png',
-  'Rohit Sharma': '/images/head-rohit.png',
-  'Virat Kohli': '/images/head-virat.png',
-  'Suryakumar Yadav': '/images/head-suryakumar.png',
-  'Jasprit Bumrah': '/images/head-bumrah.png',
-  'Travis Head': '/images/head-travis-head.png',
-  'Pat Cummins': '/images/head-cummins.png',
 };
 
 interface HeadStyle {
@@ -82,94 +76,66 @@ function getJerseySrc(teamShort?: string): string {
   }
 }
 
-function StylizedCricketerHead({ style, uid }: { style: HeadStyle; uid: string }) {
-  const skinGrad = `skin-${uid}`;
-  const hairGrad = `hair-${uid}`;
+function StylizedCricketerHead({ style }: { style: HeadStyle }) {
   return (
     <svg viewBox="0 0 100 112" className="h-full w-full drop-shadow-sm" aria-hidden="true">
-      <defs>
-        <radialGradient id={skinGrad} cx="46%" cy="38%" r="62%">
-          <stop offset="0%" stopColor={style.skin} stopOpacity="1" />
-          <stop offset="72%" stopColor={style.skin} stopOpacity="0.96" />
-          <stop offset="100%" stopColor="#6B3F24" stopOpacity="0.95" />
-        </radialGradient>
-        <linearGradient id={hairGrad} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor={style.hair} />
-          <stop offset="100%" stopColor="#09090B" />
-        </linearGradient>
-      </defs>
       {/* Neck */}
-      <path d="M35 72 L35 104 C35 112, 65 112, 65 104 L65 72 Z" fill={`url(#${skinGrad})`} />
-      <path d="M35 72 Q50 90 65 72 L65 86 Q50 97 35 86 Z" fill="#000000" opacity="0.18" />
+      <path d="M36 74 L36 106 C36 112, 64 112, 64 106 L64 74 Z" fill={style.skin} />
+      <path d="M36 74 Q50 88 64 74 L64 85 Q50 94 36 85 Z" fill="#000000" opacity="0.14" />
       {/* Ears */}
-      <ellipse cx="22" cy="52" rx="6.2" ry="9.5" fill={style.skin} />
-      <ellipse cx="22.8" cy="52" rx="3" ry="5.5" fill="#000000" opacity="0.12" />
-      <ellipse cx="78" cy="52" rx="6.2" ry="9.5" fill={style.skin} />
-      <ellipse cx="77.2" cy="52" rx="3" ry="5.5" fill="#000000" opacity="0.12" />
+      <ellipse cx="22" cy="52" rx="6" ry="9" fill={style.skin} />
+      <ellipse cx="78" cy="52" rx="6" ry="9" fill={style.skin} />
       {/* Face */}
-      <path d="M24 38 C24 17, 76 17, 76 38 L74 60 C72 78, 60 88, 50 88 C40 88, 28 78, 26 60 Z" fill={`url(#${skinGrad})`} stroke="#5C341D" strokeOpacity="0.35" strokeWidth="1" />
-      {/* Subtle cheek warmth */}
-      <ellipse cx="34" cy="59" rx="6" ry="3.5" fill="#D97757" opacity="0.14" />
-      <ellipse cx="66" cy="59" rx="6" ry="3.5" fill="#D97757" opacity="0.14" />
-      {/* Forehead highlight */}
-      <ellipse cx="50" cy="34" rx="14" ry="5.5" fill="#FFFFFF" opacity="0.12" />
+      <path d="M24 38 C24 18, 76 18, 76 38 L74 60 C72 78, 60 88, 50 88 C40 88, 28 78, 26 60 Z" fill={style.skin} />
       {/* Hair or Turban */}
       {style.turban ? (
         <path
-          d="M17 42 C17 12, 83 12, 83 42 C72 34, 62 31, 50 31 C38 31, 28 34, 17 42 Z"
+          d="M18 42 C18 14, 82 14, 82 42 C72 34, 62 32, 50 32 C38 32, 28 34, 18 42 Z"
           fill="#111827"
-          stroke="#030712"
-          strokeWidth="1"
         />
       ) : (
-        <>
-          <path
-            d={
-              style.hairStyle === 'spiky'
-                ? 'M22 44 C20 20, 32 10, 50 6 C68 10, 80 20, 78 44 C75 30, 68 24, 50 24 C32 24, 25 30, 22 44 Z'
-                : style.hairStyle === 'wavy'
-                  ? 'M22 46 C18 22, 32 10, 50 10 C68 10, 82 22, 78 46 C75 32, 65 26, 50 28 C35 26, 25 32, 22 46 Z'
-                  : 'M22 44 C22 18, 36 11, 50 11 C64 11, 78 18, 78 44 C74 30, 66 25, 50 25 C34 25, 26 30, 22 44 Z'
-            }
-            fill={`url(#${hairGrad})`}
-          />
-          <path d="M36 17 Q50 12 64 18" stroke="#FFFFFF" strokeOpacity="0.16" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-        </>
+        <path
+          d={
+            style.hairStyle === 'spiky'
+              ? 'M22 44 C20 20, 32 10, 50 6 C68 10, 80 20, 78 44 C75 30, 68 24, 50 24 C32 24, 25 30, 22 44 Z'
+              : style.hairStyle === 'wavy'
+                ? 'M22 46 C18 22, 32 10, 50 10 C68 10, 82 22, 78 46 C75 32, 65 26, 50 28 C35 26, 25 32, 22 46 Z'
+                : 'M22 44 C22 18, 36 11, 50 11 C64 11, 78 18, 78 44 C74 30, 66 25, 50 25 C34 25, 26 30, 22 44 Z'
+          }
+          fill={style.hair}
+        />
       )}
       {/* Eyebrows */}
-      <path d="M31.5 42.5 Q39 38 45.5 42" stroke={style.hair} strokeWidth="3" strokeLinecap="round" fill="none" />
-      <path d="M54.5 42 Q61 38 68.5 42.5" stroke={style.hair} strokeWidth="3" strokeLinecap="round" fill="none" />
-      {/* Eyes with glint */}
-      <ellipse cx="39" cy="49" rx="4.4" ry="2.9" fill="#FFFFFF" stroke="#2D1B12" strokeWidth="0.6" />
-      <circle cx="39" cy="49" r="2.2" fill="#231812" />
-      <circle cx="38.2" cy="48.2" r="0.7" fill="#FFFFFF" opacity="0.9" />
-      <ellipse cx="61" cy="49" rx="4.4" ry="2.9" fill="#FFFFFF" stroke="#2D1B12" strokeWidth="0.6" />
-      <circle cx="61" cy="49" r="2.2" fill="#231812" />
-      <circle cx="60.2" cy="48.2" r="0.7" fill="#FFFFFF" opacity="0.9" />
+      <path d="M32 42 Q39 38 45 42" stroke={style.hair} strokeWidth="2.8" strokeLinecap="round" fill="none" />
+      <path d="M55 42 Q61 38 68 42" stroke={style.hair} strokeWidth="2.8" strokeLinecap="round" fill="none" />
+      {/* Eyes */}
+      <ellipse cx="39" cy="49" rx="4.2" ry="2.8" fill="#FFFFFF" />
+      <circle cx="39" cy="49" r="2.1" fill="#1F1612" />
+      <ellipse cx="61" cy="49" rx="4.2" ry="2.8" fill="#FFFFFF" />
+      <circle cx="61" cy="49" r="2.1" fill="#1F1612" />
       {/* Nose */}
-      <path d="M50 46 L48 61 Q50 63.5 53 61" stroke="#5C341D" strokeOpacity="0.35" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-      <ellipse cx="49.5" cy="59.5" rx="1.2" ry="1.8" fill="#FFFFFF" opacity="0.18" />
+      <path d="M50 47 L48 61 Q50 63 53 61" stroke="#000000" strokeOpacity="0.22" strokeWidth="1.8" strokeLinecap="round" fill="none" />
       {/* Beard */}
       {style.beard === 'full' && (
         <path
           d="M25 56 C27 78, 39 89, 50 89 C61 89, 73 78, 75 56 L72 60 C70 72, 61 78, 50 78 C39 78, 30 72, 28 60 Z"
           fill={style.hair}
-          opacity="0.9"
+          opacity="0.92"
         />
       )}
       {style.beard === 'stubble' && (
         <path
           d="M26 58 C28 77, 40 87, 50 87 C60 87, 72 77, 74 58 L71 62 C68 72, 60 79, 50 79 C40 79, 32 72, 29 62 Z"
           fill={style.hair}
-          opacity="0.28"
+          opacity="0.32"
         />
       )}
       {/* Mustache */}
       {(style.beard === 'full' || style.beard === 'mustache') && (
-        <path d="M38.5 68 Q50 62.5 61.5 68 Q55 71 50 69 Q45 71 38.5 68 Z" fill={style.hair} />
+        <path d="M39 68 Q50 63 61 68 Q55 71 50 69 Q45 71 39 68 Z" fill={style.hair} />
       )}
       {/* Smile */}
-      <path d="M41.5 72 Q50 77.5 58.5 72" stroke="#8C4334" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+      <path d="M41 72 Q50 77 59 72" stroke="#9B5242" strokeWidth="2.2" strokeLinecap="round" fill="none" />
     </svg>
   );
 }
@@ -214,7 +180,7 @@ export function PlayerJersey({
             className="h-full w-full object-contain object-bottom drop-shadow-sm"
           />
         ) : (
-          <StylizedCricketerHead style={style} uid={(playerName || teamShort || 'p').toLowerCase().replace(/[^a-z0-9]/g, '')} />
+          <StylizedCricketerHead style={style} />
         )}
       </div>
 
