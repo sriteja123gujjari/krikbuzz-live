@@ -1,4 +1,4 @@
-const CACHE_NAME = 'krikbuzz-live-v13';
+const CACHE_NAME = 'krikbuzz-live-v14';
 const SCORECARD_CACHE = 'krikbuzz-scorecards-v12';
 
 const APP_SHELL = [
@@ -13,6 +13,12 @@ const APP_SHELL = [
   '/images/jersey-aus.svg',
   '/images/jersey-eng.svg',
   '/images/head-axar.png',
+  '/images/head-rohit.png',
+  '/images/head-virat.png',
+  '/images/head-suryakumar.png',
+  '/images/head-bumrah.png',
+  '/images/head-travis-head.png',
+  '/images/head-cummins.png',
 ];
 
 async function cacheAppShell() {
