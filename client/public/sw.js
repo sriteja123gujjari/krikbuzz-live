@@ -1,4 +1,4 @@
-const CACHE_NAME = 'krikbuzz-live-v12';
+const CACHE_NAME = 'krikbuzz-live-v13';
 const SCORECARD_CACHE = 'krikbuzz-scorecards-v12';
 
 const APP_SHELL = [
@@ -15,14 +15,23 @@ const APP_SHELL = [
   '/images/head-axar.png',
 ];
 
+async function cacheAppShell() {
+  // The first navigation and its Next.js chunks load before this worker controls the page.
+  const cache = await caches.open(CACHE_NAME);
+  const page = await fetch('/', { cache: 'reload' });
+  if (!page.ok) throw new Error('Unable to cache match centre');
+  const html = await page.clone().text();
+  const assets = new Set(APP_SHELL);
+  for (const [, path] of html.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+)"/g)) {
+    assets.add(path);
+  }
+  await cache.addAll([...assets]);
+  await cache.put('/', page);
+  await self.skipWaiting();
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-      .catch(() => {})
-  );
+  event.waitUntil(cacheAppShell());
 });
 
 self.addEventListener('activate', (event) => {

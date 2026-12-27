@@ -11,6 +11,29 @@ export function isGeminiEnabled(): boolean {
   return config.gemini.apiKey.length > 0;
 }
 
+type GeminiOutcome = 'untried' | 'ok' | 'http-error' | 'empty' | 'timeout' | 'request-error';
+let lastOutcome: GeminiOutcome = 'untried';
+
+export function getGeminiHealth() {
+  const enabled = isGeminiEnabled();
+  return {
+    ai: enabled && lastOutcome === 'ok' ? 'gemini' : 'grounded-fallback',
+    gemini: {
+      model: config.gemini.model,
+      lastRequest: enabled ? lastOutcome : 'disabled',
+    },
+  };
+}
+
+function failed(outcome: Exclude<GeminiOutcome, 'ok' | 'untried'>, status?: number): null {
+  // Avoid logging keys, prompts, upstream response bodies or full request URLs.
+  if (lastOutcome !== outcome) {
+    console.warn('[gemini] Using grounded fallback', { model: config.gemini.model, outcome, status });
+  }
+  lastOutcome = outcome;
+  return null;
+}
+
 export async function generateWithGemini(
   prompt: string,
   options: GeminiOptions = {}
@@ -19,7 +42,7 @@ export async function generateWithGemini(
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     config.gemini.model
-  )}:generateContent?key=${encodeURIComponent(config.gemini.apiKey)}`;
+  )}:generateContent`;
 
   const body: Record<string, unknown> = {
     contents: [
@@ -43,26 +66,32 @@ export async function generateWithGemini(
   try {
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': config.gemini.apiKey },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(options.timeoutMs ?? config.gemini.timeoutMs),
     });
 
     if (!res.ok) {
-      return null;
+      return failed('http-error', res.status);
     }
 
     const data = (await res.json()) as {
       candidates?: Array<{
         content?: {
-          parts?: Array<{ text?: string }>;
+          parts?: Array<{ text?: string; thought?: boolean }>;
         };
       }>;
     };
 
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    return text && text.length > 0 ? text : null;
-  } catch {
-    return null;
+    const text = data.candidates?.[0]?.content?.parts
+      ?.filter((part) => !part.thought)
+      .map((part) => part.text ?? '')
+      .join('')
+      .trim();
+    if (!text) return failed('empty');
+    lastOutcome = 'ok';
+    return text;
+  } catch (error) {
+    return failed(error instanceof Error && error.name === 'TimeoutError' ? 'timeout' : 'request-error');
   }
 }

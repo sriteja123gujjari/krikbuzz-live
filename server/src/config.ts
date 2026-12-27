@@ -39,7 +39,7 @@ export const config = {
   },
   gemini: {
     apiKey: process.env.GEMINI_API_KEY?.trim() || '',
-    model: process.env.GEMINI_MODEL?.trim() || 'gemini-2.0-flash',
+    model: process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite',
     timeoutMs: 6000,
   },
   redisUrl: process.env.REDIS_URL?.trim() || '',

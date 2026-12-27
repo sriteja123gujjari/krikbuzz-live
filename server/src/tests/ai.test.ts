@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { config } from '../config.js';
+import { generateWithGemini, getGeminiHealth } from '../ai/gemini.js';
 import { answerMatchQuestion, verifyAnswerNumbers } from '../ai/ask.js';
 import { generateGroundedBallCommentary } from '../ai/commentary.js';
 import { checkModerationRules } from '../ai/moderation.js';
@@ -82,4 +84,37 @@ test('ball commentary and innings summary stay grounded in ball data', () => {
   const summary = buildGroundedInningsSummary(DEMO_MATCH, scorecard.innings[0]);
   assert.equal(summary.highlights.length, 3);
   assert.match(summary.headline, /IND/);
+});
+
+test('Gemini health follows actual responses without exposing the key or prompt', async (t) => {
+  const originalKey = config.gemini.apiKey;
+  t.after(() => { config.gemini.apiKey = originalKey; });
+  const warnings = t.mock.method(console, 'warn', () => {});
+  const request = t.mock.method(globalThis, 'fetch', async () => new Response('private response', { status: 404 }));
+  config.gemini.apiKey = '';
+  assert.equal(getGeminiHealth().gemini.lastRequest, 'disabled');
+  assert.equal(await generateWithGemini('private question'), null);
+  assert.equal(request.mock.callCount(), 0);
+
+  config.gemini.apiKey = 'test-only-secret';
+  assert.equal(getGeminiHealth().gemini.lastRequest, 'untried');
+  assert.equal(await generateWithGemini('private question'), null);
+  assert.equal(getGeminiHealth().ai, 'grounded-fallback');
+  assert.equal(getGeminiHealth().gemini.lastRequest, 'http-error');
+  const [url, init] = request.mock.calls[0].arguments;
+  assert.ok(!String(url).includes(config.gemini.apiKey));
+  assert.equal(new Headers(init?.headers).get('x-goog-api-key'), config.gemini.apiKey);
+  const log = JSON.stringify(warnings.mock.calls[0].arguments);
+  assert.match(log, /404/);
+  assert.doesNotMatch(log, /test-only-secret|private question|private response/);
+
+  request.mock.mockImplementation(async () => Response.json({
+    candidates: [{ content: { parts: [{ thought: true, text: 'internal' }, { text: 'Four!' }] } }],
+  }));
+  assert.equal(await generateWithGemini('question'), 'Four!');
+  assert.equal(getGeminiHealth().ai, 'gemini');
+  request.mock.mockImplementation(async () => Response.json({ candidates: [] }));
+  assert.equal(await generateWithGemini('question'), null);
+  assert.equal(getGeminiHealth().ai, 'grounded-fallback');
+  assert.equal(getGeminiHealth().gemini.lastRequest, 'empty');
 });

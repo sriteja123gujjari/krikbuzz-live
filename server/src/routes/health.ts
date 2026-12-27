@@ -2,7 +2,7 @@ import { Router } from 'express';
 import type { Database } from '../db/index.js';
 import type { RealtimeHub } from '../realtime/hub.js';
 import type { PubSubAdapter } from '../realtime/pubsub.js';
-import { isGeminiEnabled } from '../ai/gemini.js';
+import { getGeminiHealth } from '../ai/gemini.js';
 
 export function createHealthRouter(db: Database, hub: RealtimeHub, pubsub: PubSubAdapter): Router {
   const router = Router();
@@ -13,7 +13,7 @@ export function createHealthRouter(db: Database, hub: RealtimeHub, pubsub: PubSu
       timestamp: new Date().toISOString(),
       db: db.kind,
       pubsub: pubsub.mode,
-      ai: isGeminiEnabled() ? 'gemini' : 'grounded-fallback',
+      ...getGeminiHealth(),
       wsClients: hub.getClientCount(),
     });
   });
