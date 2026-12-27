@@ -1,8 +1,21 @@
 # Krikbuzz Live 🏏
 
-A real-time, mobile-first AI cricket match centre built for **Round 2 — Full Stack Developer Build**.
+[**Open the live match**](https://krikbuzz-live-sriteja.onrender.com) · [Service health](https://krikbuzz-live-sriteja.onrender.com/api/health) · [![CI](https://github.com/sriteja123gujjari/krikbuzz-live/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sriteja123gujjari/krikbuzz-live/actions/workflows/ci.yml)
 
-One single-origin server hosts the **Next.js 15 App Router UI** (static export), the **REST API**, and the native **WebSocket hub** (`/ws`) — ensuring sub-second live fan-out, zero CORS/proxy issues, and reliable reconnect replay.
+Follow a simulated India vs Australia match ball by ball. Check the scorecard, predict the next over, or ask “Who is the top scorer?” in **Ask Match**. The answer comes from the recorded deliveries.
+
+The demo runs on Render Free with Neon PostgreSQL. Allow about a minute for the first request after inactivity. The simulator starts automatically.
+
+**Fan sign-in** — Use **Sign in → Fill** or enter `fan@krikbuzz.live` and `FanPass123!`. The hosted admin password is private.
+
+![Live match with over history, batting figures and commentary](docs/live.webp)
+
+<details>
+<summary>Mobile match centre and scorecard</summary>
+
+<img src="docs/mobile.webp" alt="Live match on a phone" width="340"> <img src="docs/scorecard.webp" alt="Batting and bowling scorecard on a phone" width="340">
+
+</details>
 
 [Architecture](ARCHITECTURE.md) · [CI workflow](.github/workflows/ci.yml) · [MIT license](LICENSE)
 
@@ -39,9 +52,11 @@ One single-origin server hosts the **Next.js 15 App Router UI** (static export),
 
 ## Quick Start (Local)
 
+Use Node.js 22.14 or newer. The production build serves the Next.js static export, Express API and WebSocket hub from one origin.
+
 ```bash
 # 1. Install dependencies
-npm install
+npm ci
 
 # 2. Configure environment (optional — works out of the box with SQLite + grounded AI fallback!)
 cp .env.example .env
@@ -98,6 +113,7 @@ npm test
 - `PORT` (default `3000`)
 - `JWT_SECRET` (set a long random value in production)
 - `DATABASE_URL` (PostgreSQL URL for production; empty uses persistent SQLite at `./data/krikbuzz.db`)
+- `GEMINI_MODEL` (default `gemini-3.5-flash-lite`)
 - `GEMINI_API_KEY` (optional; enables Gemini commentary, Q&A, innings summary, and secondary moderation)
 - `REDIS_URL` (optional; enables G1 Redis pub/sub multi-instance WS fan-out)
 - `ADMIN_EMAIL` / `ADMIN_PASSWORD` (seeded admin account)
@@ -105,7 +121,9 @@ npm test
 
 ---
 
-## Seeded Test Logins
+## Local test accounts
+
+These defaults apply to a new local database. The hosted admin account uses a separate private password. Changing the seed variables does not rotate passwords for existing accounts.
 
 | Role | Email | Password |
 | --- | --- | --- |
@@ -114,19 +132,16 @@ npm test
 
 ---
 
-## Deploying Free Until 31 Jan
+## Deployment and verification
 
-The [Dockerfile](Dockerfile) builds the app and the [Render Blueprint](render.yaml) defines the web service.
-
-1. Push this repo to a **public GitHub repository**.
-2. Create a free PostgreSQL database on [Neon](https://neon.tech) or [Supabase](https://supabase.com) and copy `DATABASE_URL`.
-3. Create a free **Web Service** on [Render](https://render.com) connected to this repo (Docker runtime detected automatically).
-4. Set environment variables: `DATABASE_URL`, `JWT_SECRET`, `ADMIN_PASSWORD`, and optional `GEMINI_API_KEY` / `REDIS_URL`.
-5. Render serves the **Next.js UI + API + WebSocket hub** on a single HTTPS URL (`https://your-app.onrender.com`).
-
----
+1. Create an empty PostgreSQL database on [Neon](https://neon.tech) or [Supabase](https://supabase.com).
+2. Deploy the [Dockerfile](Dockerfile) from `main` on [Render](https://render.com) or use the [Render Blueprint](render.yaml). Choose the same region as the database and set the health check to `/api/health`.
+3. Set `DATABASE_URL`, a random `JWT_SECRET`, and a private `ADMIN_PASSWORD` before the first start. Set `GEMINI_API_KEY` only if you want to enable Gemini. Leave Redis and VAPID variables unset unless you use those integrations.
+4. Verify that health reports `ok` and `postgres`. The demo uses in-memory pub/sub. The health endpoint does not call Gemini. It reports the last provider request as disabled, untried, successful or failed. An individual answer's `source` tells you whether it used Gemini or the built-in rules.
+5. To test offline access, open the match online, let it finish loading and disconnect. Reload the page to see the saved scorecard. Reconnect to resume live updates.
 
 ## AI Usage Log
 
+- Codex helped update the Gemini client, add failure and recovery tests, fix offline reloads, configure deployment and prepare the screenshots. The hosted demo uses grounded answers without a Gemini API key.
 - Used AI coding assistance (Antigravity) to scaffold the single-origin Next.js 15 + Express + `ws` architecture, draft unit/contract tests, and design the grounded AI guardrails and documentation.
-- Every core algorithm (cricket scorecard engine, monotonic sequence replay queue, prediction locking/scoring, moderation rules, and numeric Q&A verifier) was reviewed and verified with automated tests (`npm test`).
+- Automated tests cover scoring, replay, prediction locking, moderation, numeric verification and Gemini failure handling (`npm test`).
