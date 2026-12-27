@@ -44,6 +44,13 @@ export const config = {
     background: process.env.GEMINI_BACKGROUND === 'true',
     timeoutMs: 12000,
   },
+  cricketApi: {
+    // Free tier key from https://cricketdata.org (formerly CricAPI)
+    apiKey: process.env.CRICKET_API_KEY?.trim() || '',
+    baseUrl: (process.env.CRICKET_API_BASE_URL?.trim() || 'https://api.cricapi.com/v1').replace(/\/$/, ''),
+    cacheTtlMs: Math.max(30_000, Number(process.env.CRICKET_API_CACHE_MS) || 180_000),
+    timeoutMs: 8000,
+  },
   redisUrl: process.env.REDIS_URL?.trim() || '',
   vapid: {
     publicKey: process.env.VAPID_PUBLIC_KEY?.trim() || '',

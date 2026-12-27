@@ -116,6 +116,8 @@ npm test
 - `GEMINI_MODEL` (default `gemini-3.5-flash-lite`)
 - `GEMINI_API_KEY` (optional; enables Gemini for open-ended "Ask the match" Q&A, plus optional background tasks)
 - `GEMINI_BACKGROUND` (default `false`; set to `true` to also use Gemini for ball commentary, innings summaries, and secondary chat moderation)
+- `CRICKET_API_KEY` (optional; free key from [CricketData.org](https://cricketdata.org) for live auto-updating real matches via `/api/external/matches`; when unset, falls back to curated Dec 27, 2026 ongoing matches)
+- `CRICKET_API_CACHE_MS` (default `180000` — 3-minute cache to stay inside the free tier quota)
 - `REDIS_URL` (optional; enables G1 Redis pub/sub multi-instance WS fan-out)
 - `ADMIN_EMAIL` / `ADMIN_PASSWORD` (seeded admin account)
 - `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` (optional; generate via `npx web-push generate-vapid-keys`)

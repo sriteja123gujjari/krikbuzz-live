@@ -2,6 +2,9 @@ import type {
   AskResponse,
   Ball,
   ChatMessage,
+  ExternalMatch,
+  ExternalMatchesResponse,
+  ExternalSource,
   InningsSummary,
   LeaderboardEntry,
   Match,
@@ -155,6 +158,14 @@ export const api = {
   me: () => request<{ user: User }>('/api/auth/me'),
 
   getMatches: () => request<{ matches: Match[] }>('/api/matches'),
+
+  getExternalMatches: (refresh = false) =>
+    request<ExternalMatchesResponse>(`/api/external/matches${refresh ? '?refresh=1' : ''}`),
+
+  getExternalMatch: (matchId: string) =>
+    request<{ match: ExternalMatch; source: ExternalSource; configured: boolean }>(
+      `/api/external/matches/${encodeURIComponent(matchId)}`
+    ),
 
   getMatch: (matchId: string) =>
     request<{ match: Match; scorecard: MatchScorecard; summaries: InningsSummary[] }>(

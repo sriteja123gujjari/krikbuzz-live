@@ -207,3 +207,71 @@ export interface AskResponse {
   source: 'gemini' | 'grounded';
   sources: string[];
 }
+
+export type ExternalSource = 'cricketdata' | 'cache' | 'fallback';
+
+export interface ExternalTeam {
+  name: string;
+  shortName: string;
+  img?: string;
+}
+
+export interface ExternalInningScore {
+  inning: string;
+  runs: number;
+  wickets: number;
+  overs: number;
+}
+
+export interface ExternalScorecardBatter {
+  name: string;
+  dismissal: string;
+  runs: number;
+  balls: number;
+  fours: number;
+  sixes: number;
+  strikeRate: number;
+}
+
+export interface ExternalScorecardBowler {
+  name: string;
+  overs: number;
+  maidens: number;
+  runs: number;
+  wickets: number;
+  economy: number;
+}
+
+export interface ExternalScorecardInning {
+  inning: string;
+  batters: ExternalScorecardBatter[];
+  bowlers: ExternalScorecardBowler[];
+}
+
+export interface ExternalMatch {
+  id: string;
+  name: string;
+  format: string;
+  venue: string;
+  status: MatchStatus;
+  statusText: string;
+  date: string;
+  dateTimeGMT: string | null;
+  teams: [ExternalTeam, ExternalTeam];
+  scores: ExternalInningScore[];
+  matchStarted: boolean;
+  matchEnded: boolean;
+  source: ExternalSource;
+  scorecard?: ExternalScorecardInning[];
+}
+
+export interface ExternalMatchesResponse {
+  matches: ExternalMatch[];
+  source: ExternalSource;
+  configured: boolean;
+  cachedAt: string;
+  stale: boolean;
+  refreshIntervalMs: number;
+  lastRequest: string;
+  note?: string;
+}

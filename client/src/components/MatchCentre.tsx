@@ -12,6 +12,8 @@ import { registerServiceWorker, subscribeToWicketAlerts } from '@/lib/push';
 import type {
   Ball,
   ChatMessage,
+  ExternalMatch,
+  ExternalSource,
   InningsSummary,
   LeaderboardEntry,
   Match,
@@ -26,11 +28,13 @@ import { AuthModal } from './AuthModal';
 import { ChatPanel } from './ChatPanel';
 import { CrexHeroBand, type PageTab } from './CrexHeroBand';
 import { CrexLiveView } from './CrexLiveView';
+import { ExternalMatchView } from './ExternalMatchView';
 import { Header, type ThemeMode } from './Header';
 import { ManhattanChart } from './ManhattanChart';
 import { MatchStrip } from './MatchStrip';
 import { PlayerModal } from './PlayerModal';
 import { PredictionsPanel } from './PredictionsPanel';
+import { QuickMatchBar, type SelectedMatchRef } from './QuickMatchBar';
 import { ScorecardTable } from './ScorecardTable';
 
 const THEME_KEY = 'krikbuzz_theme';
@@ -38,6 +42,12 @@ const THEME_KEY = 'krikbuzz_theme';
 export function MatchCentre() {
   const [theme, setTheme] = useState<ThemeMode>('white');
   const [matches, setMatches] = useState<Match[]>([]);
+  const [externalMatches, setExternalMatches] = useState<ExternalMatch[]>([]);
+  const [externalSource, setExternalSource] = useState<ExternalSource | null>(null);
+  const [externalNote, setExternalNote] = useState<string | undefined>(undefined);
+  const [selectedExternalId, setSelectedExternalId] = useState<string | null>(null);
+  const [externalDetail, setExternalDetail] = useState<ExternalMatch | null>(null);
+  const [refreshingExternal, setRefreshingExternal] = useState(false);
   const [selectedMatchId, setSelectedMatchId] = useState<string>('demo');
   const [activeMatch, setActiveMatch] = useState<Match | null>(null);
   const [scorecard, setScorecard] = useState<MatchScorecard | null>(null);
@@ -261,12 +271,76 @@ export function MatchCentre() {
     showToast(res.message);
   }
 
+  const loadExternalMatches = useCallback(async (forceRefresh = false) => {
+    setRefreshingExternal(true);
+    try {
+      const res = await api.getExternalMatches(forceRefresh);
+      setExternalMatches(res.matches);
+      setExternalSource(res.source);
+      setExternalNote(res.note);
+      if (forceRefresh) {
+        showToast(
+          res.source === 'cricketdata'
+            ? 'Live external scores refreshed'
+            : 'Showing curated ongoing matches'
+        );
+      }
+    } catch {
+      // keep existing external list silently when offline
+    } finally {
+      setRefreshingExternal(false);
+    }
+  }, [showToast]);
+
+  useEffect(() => {
+    void loadExternalMatches(false);
+  }, [loadExternalMatches]);
+
+  useEffect(() => {
+    if (!selectedExternalId) {
+      setExternalDetail(null);
+      return;
+    }
+    const base = externalMatches.find((m) => m.id === selectedExternalId) || null;
+    if (base) setExternalDetail(base);
+    let cancelled = false;
+    api
+      .getExternalMatch(selectedExternalId)
+      .then((res) => {
+        if (!cancelled && res.match) setExternalDetail(res.match);
+      })
+      .catch(() => {
+        // keep base card if scorecard fetch fails
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedExternalId, externalMatches]);
+
+  function handleQuickSelect(ref: SelectedMatchRef) {
+    if (ref.kind === 'external') {
+      setSelectedExternalId(ref.id);
+      return;
+    }
+    setSelectedExternalId(null);
+    if (ref.id !== selectedMatchId) {
+      setSelectedMatchId(ref.id);
+      setBalls([]);
+      setLastBallFlash(null);
+    }
+    setActiveTab('live');
+  }
+
   function handleLogout() {
     clearAuth();
     setUser(null);
     setMyPredictions([]);
     showToast('Signed out');
   }
+
+  const activeExternal = selectedExternalId
+    ? externalDetail || externalMatches.find((m) => m.id === selectedExternalId) || null
+    : null;
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--page-bg)', color: 'var(--ink)' }}>
@@ -278,24 +352,58 @@ export function MatchCentre() {
         onLogout={handleLogout}
         pushEnabled={pushEnabled}
         onEnablePush={() => void handleEnablePush()}
-        onShowMatches={() => setActiveTab('info')}
+        onShowMatches={() => {
+          setSelectedExternalId(null);
+          setActiveTab('info');
+        }}
+      />
+
+      {/* Compact Horizontal Match Switcher right above the scoreboard */}
+      <QuickMatchBar
+        internalMatches={matches}
+        externalMatches={externalMatches}
+        externalSource={externalSource}
+        externalNote={externalNote}
+        selected={
+          selectedExternalId
+            ? { kind: 'external', id: selectedExternalId }
+            : { kind: 'internal', id: selectedMatchId }
+        }
+        onSelect={handleQuickSelect}
+        onRefreshExternal={() => void loadExternalMatches(true)}
+        refreshingExternal={refreshingExternal}
       />
 
       {/* Full-width seamless CREX Hero Scoreboard Band + Integrated Tabs */}
-      {activeMatch && scorecard ? (
-        <CrexHeroBand
-          match={activeMatch}
-          scorecard={scorecard}
-          lastBallFlash={lastBallFlash}
-          activeTab={activeTab}
-          onSelectTab={setActiveTab}
-        />
-      ) : (
-        <div className="h-44 animate-pulse" style={{ backgroundColor: 'var(--band-bg)' }} />
+      {!activeExternal && (
+        activeMatch && scorecard ? (
+          <CrexHeroBand
+            match={activeMatch}
+            scorecard={scorecard}
+            lastBallFlash={lastBallFlash}
+            activeTab={activeTab}
+            onSelectTab={setActiveTab}
+          />
+        ) : (
+          <div className="mx-auto mt-5 max-w-[1200px] px-4 sm:px-6">
+            <div className="h-44 animate-pulse rounded-2xl" style={{ backgroundColor: 'var(--band-bg)' }} />
+          </div>
+        )
       )}
 
       {/* Main Open Spacious Canvas */}
       <main className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
+        {activeExternal ? (
+          <ExternalMatchView
+            match={activeExternal}
+            source={externalSource}
+            note={externalNote}
+            loading={refreshingExternal}
+            onRefresh={() => void loadExternalMatches(true)}
+            onBackToDemo={() => handleQuickSelect({ kind: 'internal', id: 'demo' })}
+          />
+        ) : (
+        <>
         {(wsStatus === 'offline' || offlineSavedAt) && (
           <div
             role="alert"
@@ -330,13 +438,15 @@ export function MatchCentre() {
             {activeTab === 'info' && (
               <MatchStrip
                 matches={matches}
+                externalMatches={externalMatches}
+                externalSource={externalSource}
+                externalNote={externalNote}
                 selectedMatchId={selectedMatchId}
-                onSelectMatch={(id) => {
-                  setSelectedMatchId(id);
-                  setBalls([]);
-                  setLastBallFlash(null);
-                  setActiveTab('live');
-                }}
+                selectedExternalId={selectedExternalId}
+                onSelectMatch={(id) => handleQuickSelect({ kind: 'internal', id })}
+                onSelectExternal={(id) => handleQuickSelect({ kind: 'external', id })}
+                onRefreshExternal={() => void loadExternalMatches(true)}
+                refreshingExternal={refreshingExternal}
               />
             )}
 
@@ -382,6 +492,8 @@ export function MatchCentre() {
 
             {activeTab === 'ask' && <AskPanel matchId={selectedMatchId} />}
           </>
+        )}
+        </>
         )}
       </main>
 

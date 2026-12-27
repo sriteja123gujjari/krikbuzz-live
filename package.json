@@ -16,7 +16,7 @@
     "build:server": "tsc -p server/tsconfig.json",
     "start": "node server/dist/index.js",
     "test": "npm run test:unit && npm run test:contract",
-    "test:unit": "tsx --test server/src/tests/engine.test.ts server/src/tests/ai.test.ts",
+    "test:unit": "tsx --test server/src/tests/engine.test.ts server/src/tests/ai.test.ts server/src/tests/external.test.ts",
     "test:contract": "tsx --test server/src/tests/contract.test.ts",
     "typecheck": "tsc -p server/tsconfig.json --noEmit && tsc -p client/tsconfig.json --noEmit"
   },

@@ -13,6 +13,7 @@ import type { PubSubAdapter } from './realtime/pubsub.js';
 import { createAskRouter } from './routes/ask.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createChatRouter } from './routes/chat.js';
+import { createExternalRouter } from './routes/external.js';
 import { createHealthRouter } from './routes/health.js';
 import { createMatchesRouter } from './routes/matches.js';
 import { createPredictionsRouter } from './routes/predictions.js';
@@ -110,6 +111,7 @@ export function createApp(db: Database, pubsub: PubSubAdapter): AppInstance {
   app.use('/api/matches', createPredictionsRouter(db));
   app.use('/api/matches', createChatRouter(db, hub));
   app.use('/api/matches', createAskRouter(db));
+  app.use('/api/external', createExternalRouter());
   app.use('/api/push', createPushRouter(db));
 
   // Unknown API route returns JSON 404
