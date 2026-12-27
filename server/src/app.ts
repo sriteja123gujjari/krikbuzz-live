@@ -107,7 +107,7 @@ export function createApp(db: Database, pubsub: PubSubAdapter): AppInstance {
   // API routes matching required contract exactly
   app.use('/api/health', createHealthRouter(db, hub, pubsub));
   app.use('/api/auth', createAuthRouter(db));
-  app.use('/api/matches', createMatchesRouter(db, simulator));
+  app.use('/api/matches', createMatchesRouter(db, simulator, (id) => hub.getClientCount(id)));
   app.use('/api/matches', createPredictionsRouter(db));
   app.use('/api/matches', createChatRouter(db, hub));
   app.use('/api/matches', createAskRouter(db));

@@ -17,6 +17,7 @@ export interface WsEventHandlers {
   }) => void;
   onInningsSummary: (summary: InningsSummary) => void;
   onMatchReset: (cycle: number, scorecard: MatchScorecard) => void;
+  onViewers?: (count: number) => void;
 }
 
 export class MatchSocketClient {
@@ -99,6 +100,12 @@ export class MatchSocketClient {
           case 'match_reset': {
             if (msg.scorecard) {
               this.handlers.onMatchReset(Number(msg.cycle), msg.scorecard as MatchScorecard);
+            }
+            break;
+          }
+          case 'viewers': {
+            if (typeof msg.count === 'number') {
+              this.handlers.onViewers?.(msg.count);
             }
             break;
           }

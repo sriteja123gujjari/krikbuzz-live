@@ -25,11 +25,23 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Krikbuzz Live — Live Cricket Match Centre',
   description:
-    'Live ball-by-ball cricket scoreboard, win probability, fan polls, over predictions, chat, and verified match Q&A.',
+    'Live ball-by-ball cricket scoreboard, win probability, partnerships, over predictions, fan chat, and grounded Ask-the-Match Q&A.',
   manifest: '/manifest.json',
   icons: {
     icon: '/icon-192.svg',
     apple: '/icon-192.svg',
+  },
+  openGraph: {
+    title: 'Krikbuzz Live — Live Cricket Match Centre',
+    description:
+      'Ball-by-ball live cricket with AI commentary, over predictions, fan chat, real match scores, and answers grounded in match data.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Krikbuzz Live — Live Cricket Match Centre',
+    description:
+      'Ball-by-ball live cricket with AI commentary, over predictions, fan chat, and grounded match Q&A.',
   },
 };
 
@@ -37,6 +49,7 @@ export const viewport: Viewport = {
   themeColor: '#102030',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({

@@ -139,6 +139,53 @@ export function ScorecardTable({ scorecard, onSelectPlayer }: ScorecardTableProp
         </table>
       </div>
 
+      {inn.partnerships && inn.partnerships.length > 0 && (
+        <div className="rounded-xl border p-5" style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--card-border)' }}>
+          <div className="mb-3 text-[13px] font-semibold" style={{ color: 'var(--ink)' }}>Partnerships</div>
+          <div className="space-y-3">
+            {(() => {
+              const maxRuns = Math.max(1, ...inn.partnerships.map((p) => p.runs));
+              return inn.partnerships.map((p, idx) => {
+                const widthPct = Math.max(4, Math.round((p.runs / maxRuns) * 100));
+                const label = `${p.batters[0].split(' ').slice(-1)[0]} & ${p.batters[1].split(' ').slice(-1)[0]}`;
+                return (
+                  <div key={`${label}-${idx}`} className="space-y-1">
+                    <div className="flex items-center justify-between text-[12px]">
+                      <span className="font-medium" style={{ color: 'var(--ink)' }}>
+                        {label}
+                        {p.active && (
+                          <span
+                            className="ml-2 rounded px-1.5 py-px font-mono text-[9px] font-bold uppercase"
+                            style={{ backgroundColor: 'var(--card-subtle)', color: 'var(--tab-accent)' }}
+                          >
+                            Active
+                          </span>
+                        )}
+                      </span>
+                      <span className="font-mono font-bold tabular-nums" style={{ color: 'var(--ink)' }}>
+                        {p.runs}{' '}
+                        <span className="font-normal" style={{ color: 'var(--ink-muted)' }}>
+                          ({p.balls}b)
+                        </span>
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--line)' }}>
+                      <div
+                        className="h-full rounded-full transition-all duration-300"
+                        style={{
+                          width: `${widthPct}%`,
+                          backgroundColor: p.active ? 'var(--tab-accent)' : 'var(--ink-muted)',
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              });
+            })()}
+          </div>
+        </div>
+      )}
+
       {inn.fallOfWickets.length > 0 && (
         <div className="rounded-xl border p-5" style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--card-border)' }}>
           <div className="mb-3 text-[13px] font-semibold" style={{ color: 'var(--ink)' }}>Fall of Wickets</div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Activity, ClipboardList, MessageCircle, Sparkles, Target } from 'lucide-react';
 import {
   api,
   clearAuth,
@@ -62,6 +63,7 @@ export function MatchCentre() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [offlineSavedAt, setOfflineSavedAt] = useState<string | null>(null);
   const [wsStatus, setWsStatus] = useState<ConnectionState>('connecting');
+  const [viewers, setViewers] = useState<number>(0);
 
   const [user, setUser] = useState<User | null>(null);
   const [showAuth, setShowAuth] = useState(false);
@@ -146,6 +148,7 @@ export function MatchCentre() {
       setBalls(ballsRes.balls);
       setChat(chatRes.messages);
       setLeaderboard(lbRes.leaderboard);
+      if (typeof detailRes.viewers === 'number') setViewers(detailRes.viewers);
       saveOfflineScorecard(matchId, detailRes.match, detailRes.scorecard);
 
       return Math.max(detailRes.scorecard.latestSeq, ballsRes.latestSeq);
@@ -238,6 +241,7 @@ export function MatchCentre() {
           setActiveMatch((prev) => (prev ? { ...prev, cycle, status: nextCard.status } : prev));
           showToast(`New match loop #${cycle}`);
         },
+        onViewers: setViewers,
       });
       wsRef.current = client;
       client.connect();
@@ -383,6 +387,7 @@ export function MatchCentre() {
             lastBallFlash={lastBallFlash}
             activeTab={activeTab}
             onSelectTab={setActiveTab}
+            viewers={viewers}
           />
         ) : (
           <div className="mx-auto mt-5 max-w-[1200px] px-4 sm:px-6">
@@ -392,7 +397,7 @@ export function MatchCentre() {
       )}
 
       {/* Main Open Spacious Canvas */}
-      <main className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
+      <main className="mx-auto max-w-[1200px] px-4 py-6 pb-24 sm:px-6 md:pb-6">
         {activeExternal ? (
           <ExternalMatchView
             match={activeExternal}
@@ -501,7 +506,7 @@ export function MatchCentre() {
         <div
           role="status"
           aria-live="polite"
-          className="animate-callout fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full px-5 py-2.5 text-xs font-semibold shadow-xl"
+          className="animate-callout fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full px-5 py-2.5 text-xs font-semibold shadow-xl md:bottom-6"
           style={{
             backgroundColor: 'var(--btn-primary-bg)',
             color: 'var(--btn-primary-text)',
@@ -510,6 +515,46 @@ export function MatchCentre() {
           {toast}
         </div>
       )}
+
+      {/* Sticky Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t backdrop-blur-md md:hidden"
+        style={{
+          backgroundColor: 'var(--card-bg)',
+          borderColor: 'var(--card-border)',
+          paddingBottom: 'env(safe-area-inset-bottom)',
+        }}
+      >
+        {(
+          [
+            { id: 'live', label: 'Live', Icon: Activity },
+            { id: 'scorecard', label: 'Score', Icon: ClipboardList },
+            { id: 'predict', label: 'Predict', Icon: Target },
+            { id: 'chat', label: 'Chat', Icon: MessageCircle },
+            { id: 'ask', label: 'Ask', Icon: Sparkles },
+          ] as const
+        ).map(({ id, label, Icon }) => {
+          const active = !activeExternal && activeTab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => {
+                setSelectedExternalId(null);
+                setActiveTab(id);
+              }}
+              className="flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold transition"
+              style={{
+                color: active ? 'var(--tab-accent)' : 'var(--ink-muted)',
+              }}
+            >
+              <Icon className="h-4 w-4" strokeWidth={active ? 2.4 : 1.9} />
+              <span>{label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       {selectedPlayer && (
         <PlayerModal

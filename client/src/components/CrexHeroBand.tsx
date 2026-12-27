@@ -10,6 +10,7 @@ interface CrexHeroBandProps {
   lastBallFlash: Ball | null;
   activeTab: PageTab;
   onSelectTab: (tab: PageTab) => void;
+  viewers?: number;
 }
 
 function getTeamFlag(shortName?: string): string | null {
@@ -56,6 +57,7 @@ export function CrexHeroBand({
   lastBallFlash,
   activeTab,
   onSelectTab,
+  viewers,
 }: CrexHeroBandProps) {
   const activeInn =
     scorecard.innings.find((i) => i.innings === scorecard.currentInnings) || scorecard.innings[0];
@@ -63,6 +65,7 @@ export function CrexHeroBand({
   const batShort = activeInn?.battingShortName || match.teamA.shortName;
   const bowlShort = activeInn?.bowlingShortName || match.teamB.shortName;
   const latestBall = scorecard.lastBall || lastBallFlash;
+  const isFreeHit = scorecard.status === 'live' && latestBall?.extraType === 'noball';
   const tag = eventTag(latestBall, scorecard.resultText);
 
   const equation = (() => {
@@ -109,10 +112,23 @@ export function CrexHeroBand({
               <span className="rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
                 {match.format}
               </span>
+              {isFreeHit && (
+                <span className="animate-pulse rounded border border-amber-400/50 bg-amber-400/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-300">
+                  FREE HIT
+                </span>
+              )}
               <span>{match.title}</span>
               <span className="hidden sm:inline">· {match.venue}</span>
             </div>
-            <span className="font-mono text-[11px] opacity-65">#{scorecard.latestSeq}</span>
+            <div className="flex items-center gap-3">
+              {typeof viewers === 'number' && viewers > 0 && (
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-white/80">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  {viewers} watching
+                </span>
+              )}
+              <span className="font-mono text-[11px] opacity-65">#{scorecard.latestSeq}</span>
+            </div>
           </div>
 
           {/* 3-Column Balanced Grid: Left Team Score | MIDDLE Large Callout | Right Rates & Status */}

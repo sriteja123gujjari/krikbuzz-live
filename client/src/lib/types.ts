@@ -101,6 +101,13 @@ export interface FallOfWicket {
   bowler: string;
 }
 
+export interface Partnership {
+  batters: [string, string];
+  runs: number;
+  balls: number;
+  active: boolean;
+}
+
 export interface InningsScorecard {
   innings: number;
   battingTeam: string;
@@ -129,6 +136,7 @@ export interface InningsScorecard {
   thisOver: string[];
   oversList: OverSummary[];
   fallOfWickets: FallOfWicket[];
+  partnerships?: Partnership[];
   isComplete: boolean;
 }
 

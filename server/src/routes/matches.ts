@@ -10,7 +10,11 @@ const simulateSchema = z.object({
   outcome: z.enum(['0', '1', '2', '3', '4', '6', 'W', 'Wd', 'Nb']).optional(),
 });
 
-export function createMatchesRouter(db: Database, simulator: MatchSimulator): Router {
+export function createMatchesRouter(
+  db: Database,
+  simulator: MatchSimulator,
+  getViewerCount?: (matchId: string) => number
+): Router {
   const router = Router();
 
   router.get('/', async (_req, res) => {
@@ -55,6 +59,7 @@ export function createMatchesRouter(db: Database, simulator: MatchSimulator): Ro
         },
         scorecard,
         summaries,
+        viewers: getViewerCount ? getViewerCount(match.id) : 0,
       });
     } catch (err) {
       console.error('[matches] Get error:', err);

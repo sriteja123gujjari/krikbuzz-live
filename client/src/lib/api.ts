@@ -168,7 +168,7 @@ export const api = {
     ),
 
   getMatch: (matchId: string) =>
-    request<{ match: Match; scorecard: MatchScorecard; summaries: InningsSummary[] }>(
+    request<{ match: Match; scorecard: MatchScorecard; summaries: InningsSummary[]; viewers?: number }>(
       `/api/matches/${encodeURIComponent(matchId)}`
     ),
 

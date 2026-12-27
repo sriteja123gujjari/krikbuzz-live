@@ -7,6 +7,7 @@ import type {
   Match,
   MatchScorecard,
   OverSummary,
+  Partnership,
   TeamInfo,
 } from '../types.js';
 
@@ -261,6 +262,47 @@ export function computeInningsScorecard(
       ? oversList[oversList.length - 1]
       : null;
 
+  // Compute wicket-by-wicket partnerships
+  const partnerships: Partnership[] = [];
+  let pRuns = 0;
+  let pBalls = 0;
+  let pBatters: [string, string] | null = null;
+  for (const ball of balls) {
+    if (!pBatters) {
+      pBatters = [ball.batsman, ball.nonStriker];
+    }
+    pRuns += ball.totalRuns;
+    if (ball.isLegal || ball.extraType === 'noball') {
+      pBalls += 1;
+    }
+    if (ball.isWicket) {
+      partnerships.push({
+        batters: pBatters,
+        runs: pRuns,
+        balls: pBalls,
+        active: false,
+      });
+      pRuns = 0;
+      pBalls = 0;
+      pBatters = null;
+    }
+  }
+  if (pBatters && (pRuns > 0 || pBalls > 0 || !isComplete)) {
+    partnerships.push({
+      batters: pBatters,
+      runs: pRuns,
+      balls: pBalls,
+      active: !isComplete,
+    });
+  } else if (!isComplete && currentStriker && currentNonStriker) {
+    partnerships.push({
+      batters: [currentStriker, currentNonStriker],
+      runs: 0,
+      balls: 0,
+      active: true,
+    });
+  }
+
   return {
     innings: inningsNumber,
     battingTeam: batting.name,
@@ -283,6 +325,7 @@ export function computeInningsScorecard(
     thisOver: currentOverSummary ? currentOverSummary.events : [],
     oversList,
     fallOfWickets,
+    partnerships,
     isComplete,
   };
 }

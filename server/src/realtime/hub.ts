@@ -142,6 +142,7 @@ export class RealtimeHub {
       this.rooms.set(matchId, room);
     }
     room.add(client);
+    this.broadcastViewerCount(matchId);
 
     ws.on('pong', () => {
       client.isAlive = true;
@@ -153,11 +154,13 @@ export class RealtimeHub {
         r.delete(client);
         if (r.size === 0) this.rooms.delete(matchId);
       }
+      this.broadcastViewerCount(matchId);
     });
 
     ws.on('error', () => {
       const r = this.rooms.get(matchId);
       if (r) r.delete(client);
+      this.broadcastViewerCount(matchId);
     });
 
     // If client requests replay (`since=<seq>`), send every missed ball strictly in order BEFORE flushing live queue
@@ -198,6 +201,21 @@ export class RealtimeHub {
             pubsubMode: this.pubsub.mode,
           })
         );
+      }
+    }
+  }
+
+  private broadcastViewerCount(matchId: string): void {
+    const r = this.rooms.get(matchId);
+    if (!r || r.size === 0) return;
+    const raw = JSON.stringify({
+      type: 'viewers',
+      matchId,
+      count: r.size,
+    });
+    for (const c of r) {
+      if (c.ws.readyState === WebSocket.OPEN && !c.replaying) {
+        c.ws.send(raw);
       }
     }
   }
